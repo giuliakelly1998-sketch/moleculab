@@ -17,6 +17,7 @@ export default function SettingsPage() {
       <PageHeader title="Configurações" description="Preferências e dados guardados localmente neste navegador. Nada é enviado a servidores do MOLECULAB." />
       {!storageAvailable && <Notice kind="warn" title="Armazenamento local indisponível">Preferências, favoritos e histórico valem só para esta sessão.</Notice>}
 
+      <div className={s.grid}>
       <section className={`panel ${s.section}`}>
         <h2>Aparência</h2>
         <Row label="Tema" hint="O modo escuro é o padrão.">
@@ -95,12 +96,13 @@ export default function SettingsPage() {
         </Row>
       </section>
 
-      <section className={`panel ${s.section}`}>
+      <section className={`panel ${s.section} ${s.wide}`}>
         <h2>Sobre os dados</h2>
         <p className="muted" style={{ fontSize: 14 }}>
           Identificadores, estruturas e propriedades computadas vêm da PubChem (NCBI/NIH) via PUG REST; dados experimentais vêm das anotações PUG View, cada um com a fonte original. Descritores e grupos funcionais são calculados no navegador com RDKit (WebAssembly). Visualização 3D: 3Dmol.js. Gráficos: Plotly.js. Massas atômicas: IUPAC/CIAAW 2021. Constantes: CODATA 2018.
         </p>
       </section>
+      </div>
     </div>
   );
 }
@@ -108,7 +110,7 @@ export default function SettingsPage() {
 function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className={s.row}>
-      <div>
+      <div className={s.rowText}>
         <div className={s.rowLabel}>{label}</div>
         {hint && <div className="faint" style={{ fontSize: 13 }}>{hint}</div>}
       </div>
