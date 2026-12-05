@@ -1,4 +1,4 @@
-.page { max-width: 1000px; }
+.page { max-width: none; }
 .login { padding: 18px; display: grid; gap: 10px; max-width: 520px; }
 .loginRow { display: flex; gap: 8px; }
 .loginRow :global(.input) { flex: 1; }

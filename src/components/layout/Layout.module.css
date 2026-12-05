@@ -96,7 +96,7 @@
 
 .main {
   padding: 28px clamp(16px, 3vw, 40px) 48px;
-  max-width: 1680px;
+  max-width: none;
   width: 100%;
 }
 

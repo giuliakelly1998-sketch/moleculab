@@ -12,7 +12,8 @@
 .area { font-size: 12px; color: var(--purple); font-weight: 500; }
 .eqPreview { margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--cyan); overflow-x: auto; overflow-y: hidden; }
 
-.article { max-width: 780px; }
+.article { max-width: none; }
+.article p, .article li { text-align: justify; }
 .article h1 { font-size: clamp(26px, 3.4vw, 34px); margin: 4px 0 20px; }
 .article section { margin-bottom: 24px; }
 .article h2 { font-size: 13px; color: var(--ink-3); font-weight: 600; margin-bottom: 8px; }

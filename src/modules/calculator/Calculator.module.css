@@ -8,7 +8,7 @@
 
 .card { padding: clamp(16px, 2.5vw, 28px); }
 .cardHead h2 { font-size: 20px; }
-.cardHead p { color: var(--ink-2); margin-top: 4px; max-width: 70ch; }
+.cardHead p { color: var(--ink-2); margin-top: 4px; max-width: none; text-align: justify; }
 .equations { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .eq {
   padding: 10px 16px;
