@@ -50,11 +50,9 @@ export default function FunctionalGroupsPage() {
 
   const def = getGroupDef(selected)!;
   const hl = groups?.find((g) => g.id === hlGroup);
-  const occColors = hl ? occurrenceColors(hl.color, hl.occurrences.length) : [];
+  // Todas as ocorrências na cor do grupo; os botões numerados mostram uma de cada vez.
   const hlSets = hl
-    ? hl.occurrences
-        .map((o, i) => ({ atoms: o.atoms, bonds: o.bonds, color: occColors[i] }))
-        .filter((_, i) => hlOcc === null || hlOcc === i)
+    ? hl.occurrences.filter((_, i) => hlOcc === null || hlOcc === i).map((o) => ({ atoms: o.atoms, bonds: o.bonds, color: hl.color }))
     : undefined;
 
   return (
@@ -108,10 +106,13 @@ export default function FunctionalGroupsPage() {
                         <span className="mono faint">{g.count} {g.count === 1 ? 'ocorrência' : 'ocorrências'}</span>
                       </button>
                       {hlGroup === g.id && g.count > 1 && (
-                        <div className={s.occs} role="group" aria-label={`Ocorrências de ${g.name}`}>
+                        <div className={s.occs} role="group" aria-label={`Ocorrências de ${g.name}`} style={{ ['--c' as string]: g.color }}>
+                          <span className={s.occLabel}>Ver uma de cada vez:</span>
+                          <button type="button" className={s.occ} aria-pressed={hlOcc === null} onClick={() => setHlOcc(null)}>
+                            Todas
+                          </button>
                           {g.occurrences.map((_, i) => (
-                            <button key={i} type="button" className={s.occ} aria-pressed={hlOcc === i} onClick={() => setHlOcc(hlOcc === i ? null : i)} style={{ ['--c' as string]: occColors[i] }}>
-                              <span className={s.swatch} />
+                            <button key={i} type="button" className={s.occ} aria-pressed={hlOcc === i} onClick={() => setHlOcc(i)}>
                               {g.name} {i + 1}
                             </button>
                           ))}
@@ -123,7 +124,7 @@ export default function FunctionalGroupsPage() {
               )}
             </div>
             <p className="faint" style={{ fontSize: 12 }}>
-              Clique em um grupo para destacar seus átomos. Quando há mais de uma ocorrência, cada uma ganha uma cor; clique em uma delas para vê-la sozinha. Átomos compartilhados aparecem com as duas cores.
+              Clique em um grupo para destacar seus átomos na estrutura. Se o grupo aparece mais de uma vez, use os botões numerados para ver cada ocorrência separadamente.
             </p>
           </div>
         </div>
@@ -180,15 +181,4 @@ export default function FunctionalGroupsPage() {
       </div>
     </div>
   );
-}
-
-/** Cores distintas para cada ocorrência: a primeira é a cor do grupo; as seguintes contrastam com ela. */
-const OCC_PALETTE = ['#F2B84B', '#EF5FB6', '#3DDC97', '#8B6CFF', '#FF8A5B', '#5BC0EB', '#E5E7EB'];
-function occurrenceColors(base: string, n: number): string[] {
-  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const b = rgb(base);
-  const far = OCC_PALETTE.filter((c) => Math.hypot(...rgb(c).map((v, i) => v - b[i])) > 110);
-  const out = [base];
-  for (let i = 1; i < n; i++) out.push(far[(i - 1) % far.length]);
-  return out;
 }

@@ -61,7 +61,8 @@
   .facts dd { border-top: 0; padding-top: 4px; }
 }
 
-.occs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 2px 22px; }
+.occs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0 2px 22px; }
+.occLabel { font-size: 12px; color: var(--ink-3); margin-right: 2px; }
 .found .occ {
   width: auto;
   display: inline-flex; align-items: center; gap: 7px;
@@ -70,6 +71,5 @@
   background: var(--surface); color: var(--ink-2);
   font-size: 13px; cursor: pointer;
 }
-.found .occ .swatch { border-radius: 50%; }
 .found .occ:hover { border-color: var(--c); color: var(--ink); }
 .found .occ[aria-pressed='true'] { border-color: var(--c); color: var(--ink); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }

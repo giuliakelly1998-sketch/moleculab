@@ -17,6 +17,11 @@ export interface FunctionalGroupDef {
    * o N; assim a trietilamina conta 1 amina e não 3 ligações N–C.
    */
   countBy?: number;
+  /**
+   * Índice do átomo do padrão que não pode se repetir entre ocorrências. Na amida (N), cada
+   * carbonila fica com um nitrogênio próprio: na cafeína, as duas amidas não compartilham o N.
+   */
+  distinctBy?: number;
   generalStructure: string;
   nomenclature: string;
   characteristics: string;
@@ -162,6 +167,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     // [#7X3]/[#6X3] incluem átomos aromáticos: lactamas em anéis aromatizados pelo RDKit (ex.: cafeína).
     smarts: ['[#7X3][#6X3]=[OX1]'],
     countBy: 1,
+    distinctBy: 0,
     generalStructure: 'R–CO–NR′R″',
     nomenclature: 'Sufixo "-amida" (etanamida); N-substituídas: N-metiletanamida.',
     characteristics: 'Nitrogênio pouco básico pela ressonância com a carbonila; ligação C–N com caráter parcial de dupla (ligação peptídica planar).',
@@ -295,8 +301,10 @@ const qmolCache = new Map<string, unknown>();
 export function detectFunctionalGroups(rdkit: RDKitLike, mol: MolLike): GroupMatch[] {
   const out: GroupMatch[] = [];
   for (const g of FUNCTIONAL_GROUPS) {
-    const occ: { atoms: number[]; bonds: number[] }[] = [];
+    let occ: { atoms: number[]; bonds: number[] }[] = [];
     const seen = new Map<string, { atoms: number[]; bonds: number[] }>();
+    // Com distinctBy, guardamos as alternativas de cada ocorrência e escolhemos depois.
+    const options = new Map<string, { atoms: number[]; bonds: number[] }[]>();
     for (const sm of g.smarts) {
       let q = qmolCache.get(sm);
       if (!q) {
@@ -308,16 +316,36 @@ export function detectFunctionalGroups(rdkit: RDKitLike, mol: MolLike): GroupMat
       const parsed: { atoms: number[]; bonds?: number[] }[] = raw && raw !== '{}' ? JSON.parse(raw) : [];
       for (const m of parsed) {
         const key = g.countBy !== undefined ? `@${m.atoms[g.countBy]}` : [...m.atoms].sort((a, b) => a - b).join(',');
-        const prev = seen.get(key);
-        if (prev) {
-          prev.atoms = [...new Set([...prev.atoms, ...m.atoms])];
-          prev.bonds = [...new Set([...prev.bonds, ...(m.bonds ?? [])])];
+        const o = { atoms: [...m.atoms], bonds: [...(m.bonds ?? [])] };
+        if (g.distinctBy !== undefined) {
+          const list = options.get(key) ?? [];
+          list.push(o);
+          options.set(key, list);
           continue;
         }
-        const o = { atoms: [...m.atoms], bonds: [...(m.bonds ?? [])] };
+        const prev = seen.get(key);
+        if (prev) {
+          prev.atoms = [...new Set([...prev.atoms, ...o.atoms])];
+          prev.bonds = [...new Set([...prev.bonds, ...o.bonds])];
+          continue;
+        }
         seen.set(key, o);
         occ.push(o);
       }
+    }
+    if (g.distinctBy !== undefined) {
+      const d = g.distinctBy;
+      const used = new Set<number>();
+      // Primeiro as ocorrências com menos alternativas, para que todas consigam um átomo próprio.
+      const keys = [...options.keys()].sort((a, b) => options.get(a)!.length - options.get(b)!.length);
+      const chosen = new Map<string, { atoms: number[]; bonds: number[] }>();
+      for (const k of keys) {
+        const list = options.get(k)!;
+        const pick = list.find((o) => !used.has(o.atoms[d])) ?? list[0];
+        used.add(pick.atoms[d]);
+        chosen.set(k, pick);
+      }
+      occ = [...options.keys()].map((k) => chosen.get(k)!).sort((a, b) => Math.min(...a.atoms) - Math.min(...b.atoms));
     }
     if (occ.length) {
       out.push({

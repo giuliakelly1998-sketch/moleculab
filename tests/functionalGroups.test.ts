@@ -78,3 +78,16 @@ describe('análise a partir de molfile', () => {
     expect(a.descriptors.hbd).toBe(1);
   });
 });
+
+describe('ocorrências de amida', () => {
+  it('na cafeína, cada amida tem o seu próprio nitrogênio (C=O + um N)', () => {
+    const m = R.get_mol('Cn1c(=O)c2c(ncn2C)n(C)c1=O');
+    const amide = detectFunctionalGroups(R, m).find((g) => g.id === 'amide')!;
+    m.delete();
+    expect(amide.count).toBe(2);
+    const [a, b] = amide.occurrences;
+    expect(a.atoms).toHaveLength(3);
+    expect(b.atoms).toHaveLength(3);
+    expect(a.atoms.filter((x) => b.atoms.includes(x))).toEqual([]);
+  });
+});
