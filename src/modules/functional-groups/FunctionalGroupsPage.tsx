@@ -61,30 +61,34 @@ export default function FunctionalGroupsPage() {
           <div>
             <h2>Análise da estrutura</h2>
             <p className="faint" style={{ fontSize: 13 }}>
-              {testRec ? 'SMILES de teste (processado localmente).' : m.record ? `Molécula atual: ${m.record.title}` : 'Nenhuma molécula carregada: teste um SMILES abaixo ou use o Explorer.'}
+              {testRec ? 'SMILES de teste (processado localmente).' : m.record ? `Molécula atual: ${m.record.title}` : 'Nenhuma molécula carregada: teste um SMILES ao lado ou use o Explorer.'}
             </p>
           </div>
-          <form onSubmit={runTest} className={s.testForm}>
-            <input className="input mono" value={smilesInput} onChange={(e) => setSmilesInput(e.target.value)} placeholder="SMILES, ex.: CC(=O)Oc1ccccc1C(=O)O" aria-label="SMILES para análise" maxLength={1000} spellCheck={false} />
-            <button className="btn" type="submit" disabled={!rdkit || !smilesInput.trim()}>
-              Analisar
-            </button>
-            {testRec && (
-              <button className="btn btn-ghost" type="button" onClick={() => { setTestRec(null); setSmilesInput(''); setHlGroup(null); }}>
-                Limpar
-              </button>
-            )}
-          </form>
         </div>
         {testError && <Notice kind="error">{testError}</Notice>}
         {status === 'loading' && <Spinner label="Carregando RDKit…" />}
-        {subject && (
-          <div className={s.analyzerBody}>
-            <div className={s.drawing}>
+        <div className={s.analyzerBody}>
+          <div className={s.drawing}>
+            {subject ? (
               <Structure2D record={subject} width={460} height={320} highlightAtoms={hl?.atoms} highlightBonds={hl?.bonds} highlightColor={hl?.color} />
-            </div>
-            <div>
-              {!groups && <Spinner label="Analisando…" />}
+            ) : (
+              <p className="faint" style={{ fontSize: 14, textAlign: 'center' }}>A estrutura aparece aqui.</p>
+            )}
+          </div>
+          <div className={s.results}>
+              <form onSubmit={runTest} className={s.testForm}>
+                <input className="input mono" value={smilesInput} onChange={(e) => setSmilesInput(e.target.value)} placeholder="SMILES, ex.: CC(=O)Oc1ccccc1C(=O)O" aria-label="SMILES para análise" maxLength={1000} spellCheck={false} />
+                <button className="btn" type="submit" disabled={!rdkit || !smilesInput.trim()}>
+                  Analisar
+                </button>
+                {testRec && (
+                  <button className="btn btn-ghost" type="button" onClick={() => { setTestRec(null); setSmilesInput(''); setHlGroup(null); }}>
+                    Limpar
+                  </button>
+                )}
+              </form>
+            <div className={s.resultsList}>
+              {subject && !groups && <Spinner label="Analisando…" />}
               {groups && groups.length === 0 && <p className="faint">Nenhum dos grupos da biblioteca foi encontrado.</p>}
               {groups && groups.length > 0 && (
                 <ul className={s.found}>
@@ -99,10 +103,10 @@ export default function FunctionalGroupsPage() {
                   ))}
                 </ul>
               )}
-              <p className="faint" style={{ fontSize: 12, marginTop: 10 }}>Clique em um grupo para destacar seus átomos na estrutura.</p>
             </div>
+            <p className="faint" style={{ fontSize: 12 }}>Clique em um grupo para destacar seus átomos na estrutura.</p>
           </div>
-        )}
+        </div>
       </section>
 
       <div className={s.library}>

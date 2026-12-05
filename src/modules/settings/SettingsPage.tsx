@@ -1,5 +1,6 @@
 import { analyticsDisabled, setAnalyticsOptOut } from '../../services/analytics';
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppData, ViewerStyle } from '../../state/AppDataContext';
 import { cacheClear, cacheStats } from '../../services/cache';
 import { storage } from '../../services/storage';
@@ -11,6 +12,8 @@ export default function SettingsPage() {
   const { settings, updateSettings, clearFavorites, clearHistory, favorites, history, storageAvailable } = useAppData();
   const [stats, setStats] = useState(cacheStats());
   const [confirmAll, setConfirmAll] = useState(false);
+  const nav = useNavigate();
+  const open = (text: string, mode: string) => nav(`/explorer?q=${encodeURIComponent(text)}${mode && mode !== 'auto' ? `&mode=${mode}` : ''}`);
 
   return (
     <div className={s.page}>
@@ -49,6 +52,29 @@ export default function SettingsPage() {
         <Row label="Guardar histórico de pesquisas">
           <input type="checkbox" className={s.toggle} checked={settings.keepHistory} onChange={(e) => updateSettings({ keepHistory: e.target.checked })} />
         </Row>
+      </section>
+
+      <section className={`panel ${s.section}`}>
+        <h2>Últimas pesquisas</h2>
+        {history.length === 0 ? (
+          <p className="faint" style={{ fontSize: 14, padding: '12px 0' }}>Suas pesquisas aparecerão aqui.</p>
+        ) : (
+          <ul className={s.recent}>
+            {history.slice(0, 6).map((h) => (
+              <li key={h.at}>
+                <button onClick={() => open(h.text, h.mode)}>
+                  <span>{h.title ?? h.text}</span>
+                  <span className="faint mono">{new Date(h.at).toLocaleDateString('pt-BR')}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {history.length > 0 && (
+          <Link to="/favorites" className={s.more}>
+            Ver histórico completo
+          </Link>
+        )}
       </section>
 
       <section className={`panel ${s.section}`}>
@@ -96,7 +122,7 @@ export default function SettingsPage() {
         </Row>
       </section>
 
-      <section className={`panel ${s.section} ${s.wide}`}>
+      <section className={`panel ${s.section}`}>
         <h2>Sobre os dados</h2>
         <p className="muted" style={{ fontSize: 14 }}>
           Identificadores, estruturas e propriedades computadas vêm da PubChem (NCBI/NIH) via PUG REST; dados experimentais vêm das anotações PUG View, cada um com a fonte original. Descritores e grupos funcionais são calculados no navegador com RDKit (WebAssembly). Visualização 3D: 3Dmol.js. Gráficos: Plotly.js. Massas atômicas: IUPAC/CIAAW 2021. Constantes: CODATA 2018.

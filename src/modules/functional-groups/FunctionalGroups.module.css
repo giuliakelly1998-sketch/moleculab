@@ -1,10 +1,13 @@
 .analyzer { padding: 16px; margin-bottom: 16px; }
 .analyzerHead { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 12px; }
 .analyzerHead h2 { font-size: 16px; }
-.testForm { display: flex; gap: 8px; flex: 1 1 380px; max-width: 560px; }
+.testForm { display: flex; gap: 8px; }
 .testForm .input, .testForm :global(.input) { flex: 1; }
-.analyzerBody { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 8px; }
-.drawing :global(.svg-host) { max-width: 460px; }
+.analyzerBody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin-top: 8px; }
+.results { display: flex; flex-direction: column; gap: 12px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-height: 240px; }
+.resultsList { flex: 1; }
+.results .found button { background: var(--surface); }
+.drawing :global(.svg-host) { width: 100%; max-width: 520px; }
 .drawing { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: grid; place-items: center; min-height: 240px; }
 .found { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .found button, .list button {
@@ -24,8 +27,8 @@
 .found button[aria-pressed='true'] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--bg-elev)); }
 .swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
 
-.library { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
-.list { padding: 8px; display: grid; gap: 4px; }
+.library { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.list { padding: 8px; display: grid; gap: 4px; align-content: start; }
 .list button { border-color: transparent; background: none; color: var(--ink-2); }
 .list button:hover { background: var(--surface-2); color: var(--ink); }
 .list button[aria-current='true'] { background: var(--purple-soft); color: var(--ink); }

@@ -71,6 +71,25 @@ export const TOPICS: KnowledgeTopic[] = [
     tool: { label: 'Calculadora de reagente limitante', to: '/calculator/reagente-limitante' },
   },
   {
+    id: 'gases-ideais',
+    area: 'geral',
+    title: 'Gases ideais e equação de estado',
+    definition: 'Um gás ideal obedece à equação pV = nRT: suas partículas não têm volume próprio nem interagem entre si, a não ser por colisões elásticas.',
+    theory: [
+      'O modelo funciona bem para gases reais a pressões baixas e temperaturas altas em relação ao ponto crítico, quando as moléculas estão distantes e as forças intermoleculares pesam pouco.',
+      'O fator de compressibilidade Z = pV/(nRT) mede o desvio: Z = 1 no gás ideal; Z < 1 indica predomínio de atrações e Z > 1, de repulsões. Equações como a de van der Waals corrigem o volume das partículas e as atrações.',
+      'A temperatura entra sempre em kelvin, e as unidades de p e V precisam ser coerentes com as de R.',
+    ],
+    equations: [
+      { expr: 'pV = nRT', tex: "pV = nRT", meaning: 'R = 8,314462618 J·mol⁻¹·K⁻¹ (valor exato desde 2019)' },
+      { expr: 'Z = pV / nRT', tex: "Z = \\dfrac{pV}{nRT}", meaning: 'fator de compressibilidade' },
+    ],
+    examples: ['1,00 mol de gás ideal a 273,15 K e 101,325 kPa ocupa 22,41 L.'],
+    applications: ['Cálculos estequiométricos com gases', 'Calibração de volumes', 'Meteorologia e química atmosférica'],
+    refs: ['atkinsPC', 'codata', 'greenBook'],
+    tool: { label: 'Calculadora de gases ideais', to: '/calculator/gases-ideais' },
+  },
+  {
     id: 'grupos-funcionais',
     area: 'organica',
     title: 'Grupos funcionais',
@@ -188,6 +207,23 @@ export const TOPICS: KnowledgeTopic[] = [
     applications: ['Eletrodos de pH e íon-seletivos', 'Baterias', 'Corrosão'],
     refs: ['atkinsPC', 'harris'],
     tool: { label: 'Calculadora de Nernst', to: '/calculator/nernst' },
+  },
+  {
+    id: 'clausius-clapeyron',
+    area: 'fisicoquimica',
+    title: 'Pressão de vapor e equação de Clausius-Clapeyron',
+    definition: 'A equação de Clausius-Clapeyron relaciona a pressão de vapor de um líquido à temperatura, por meio da entalpia de vaporização.',
+    theory: [
+      'Ela vem da equação de Clapeyron, supondo que o vapor se comporta como gás ideal, que o volume do líquido é desprezível diante do volume do vapor e que ΔvapH é constante no intervalo de temperatura.',
+      'O gráfico de ln p contra 1/T é aproximadamente uma reta de inclinação −ΔvapH/R. A temperatura de ebulição é aquela em que a pressão de vapor iguala a pressão externa.',
+    ],
+    equations: [
+      { expr: 'ln(p₂/p₁) = −(ΔvapH/R)(1/T₂ − 1/T₁)', tex: "\\ln\\dfrac{p_2}{p_1} = -\\dfrac{\\Delta_{\\text{vap}}H}{R}\\left(\\dfrac{1}{T_2} - \\dfrac{1}{T_1}\\right)", meaning: 'forma para dois pontos' },
+    ],
+    examples: ['Água (ΔvapH ≈ 40,7 kJ/mol): partindo de 101,325 kPa a 100 °C, a estimativa a 90 °C é de cerca de 70,6 kPa; o valor tabelado é cerca de 70,1 kPa.'],
+    applications: ['Destilação', 'Cozimento sob pressão e em altitude', 'Estimativa de entalpias de vaporização'],
+    refs: ['atkinsPC', 'greenBook'],
+    tool: { label: 'Calculadora de Clausius-Clapeyron', to: '/calculator/clausius-clapeyron' },
   },
   {
     id: 'beer-lambert',

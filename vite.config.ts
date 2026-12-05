@@ -5,7 +5,7 @@ export default defineConfig({
   // Caminhos relativos: o build funciona em qualquer subpasta (GitHub Pages, servidor estático).
   base: './',
   plugins: [react()],
-  define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? '1.4.4') },
+  define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? '1.4.5') },
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 4000,

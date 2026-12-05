@@ -1,6 +1,10 @@
 .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+.filters :global(.segmented) { flex: 1 1 100%; display: flex; flex-wrap: wrap; }
+.filters :global(.segmented) > button { flex: 1 1 auto; }
 .filters :global(.input) { flex: 1 1 220px; max-width: 320px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .item { padding: 16px; color: var(--ink); display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s; }
 .item:hover { border-color: var(--purple); text-decoration: none; }
 .item h2 { font-size: 16px; }
