@@ -73,3 +73,11 @@
 }
 .found .occ:hover { border-color: var(--c); color: var(--ink); }
 .found .occ[aria-pressed='true'] { border-color: var(--c); color: var(--ink); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+
+.catTag { font-size: 11px; color: var(--ink-3); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.found button > span:nth-child(2) { flex: 1; }
+.chainStart { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.listSection { display: grid; gap: 2px; }
+.listSection + .listSection { margin-top: 8px; }
+.listHeading { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding: 8px 12px 4px; }
+.kind { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--purple); margin-bottom: 4px; }

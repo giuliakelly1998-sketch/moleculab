@@ -9,7 +9,7 @@ const EVENT_LABEL: Record<string, string> = {
   molecula: 'Moléculas abertas',
   calculo: 'Cálculos feitos',
   elemento: 'Elementos consultados',
-  grupos: 'Análises de grupos funcionais',
+  grupos: 'Análises de funções orgânicas',
   propriedades: 'Consultas de propriedades',
   conhecimento: 'Leituras na base de conhecimento',
 };

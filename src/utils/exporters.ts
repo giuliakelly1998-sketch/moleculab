@@ -93,7 +93,7 @@ th{background:#f4f4f8;font-weight:600}td.v{white-space:nowrap}.mono{font-family:
 <h1>${escHtml(rec.title)}</h1><p class="sub">MOLECULAB | THE BYTE LAB — relatório gerado em ${new Date().toLocaleString('pt-BR')}</p>
 ${svg ? `<div class="svg">${svg}</div>` : ''}
 <h2>Identificação</h2><table>${ident.filter(([, v]) => v).map(([k, v]) => `<tr><th>${k}</th><td class="mono">${escHtml(v!)}</td></tr>`).join('')}</table>
-<h2>Grupos funcionais (SMARTS / RDKit)</h2><p>${groups}</p>
+<h2>Funções orgânicas e cadeia (SMARTS / RDKit)</h2><p>${groups}</p>
 <h2>Propriedades</h2><table><tr><th>Propriedade</th><th>Valor</th><th>Unidade</th><th>Natureza</th><th>Fonte</th></tr>
 ${rows.map((r) => `<tr><td>${escHtml(r.name)}</td><td class="v">${escHtml(r.value ?? '—')}</td><td>${escHtml(r.unit)}</td><td><span class="tag">${r.nature}</span></td><td>${r.sourceUrl ? `<a href="${escHtml(r.sourceUrl)}">${escHtml(r.source)}</a>` : escHtml(r.source)}${r.method ? `<br><small>${escHtml(r.method)}</small>` : ''}</td></tr>`).join('')}
 </table><footer>Dados experimentais reproduzidos das fontes depositadas na PubChem (NCBI). Valores "calculado" vêm de algoritmos determinísticos; valores "estimado" são previsões de modelos e não substituem medidas. ${rec.cid ? `Registro original: <a href="https://pubchem.ncbi.nlm.nih.gov/compound/${rec.cid}">PubChem CID ${rec.cid}</a>.` : ''}</footer></body></html>`;

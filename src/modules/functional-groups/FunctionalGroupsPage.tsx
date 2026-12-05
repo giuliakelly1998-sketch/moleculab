@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import s from './FunctionalGroups.module.css';
 import { PageHeader, Notice, Spinner, Icon } from '../../components/ui';
 import { Structure2D } from '../../components/Structure2D';
-import { FUNCTIONAL_GROUPS, getGroupDef, GroupMatch } from '../../chem/functionalGroups';
+import { FUNCTIONAL_GROUPS, getGroupDef, GroupMatch, CATEGORY_LABELS, GroupCategory } from '../../chem/functionalGroups';
 import { analyze, svgFromSmiles } from '../../chem/analysis';
 import { useMolecule } from '../../state/MoleculeContext';
 import { useRDKit } from '../../hooks/useRDKit';
@@ -58,8 +58,8 @@ export default function FunctionalGroupsPage() {
   return (
     <div>
       <PageHeader
-        title="Grupos funcionais"
-        description="Reconhecimento estrutural por padrões SMARTS executados no RDKit. A classificação usa a conectividade dos átomos, nunca o nome da substância."
+        title="Funções orgânicas"
+        description="Reconhecimento estrutural por padrões SMARTS executados no RDKit, a partir da conectividade dos átomos, nunca do nome da substância. Cada função orgânica é identificada pelo seu grupo funcional. Alceno, alcino e anel aromático não são funções: aparecem à parte, como classificação da cadeia."
       />
 
       <section className={`panel ${s.analyzer}`}>
@@ -95,14 +95,15 @@ export default function FunctionalGroupsPage() {
               </form>
             <div className={s.resultsList}>
               {subject && !groups && <Spinner label="Analisando…" />}
-              {groups && groups.length === 0 && <p className="faint">Nenhum dos grupos da biblioteca foi encontrado.</p>}
+              {groups && groups.length === 0 && <p className="faint">Nenhuma função orgânica ou classificação de cadeia da biblioteca foi encontrada.</p>}
               {groups && groups.length > 0 && (
                 <ul className={s.found}>
-                  {groups.map((g) => (
-                    <li key={g.id}>
+                  {groups.map((g, i) => (
+                    <li key={g.id} className={i > 0 && isChain(g.id) && !isChain(groups[i - 1].id) ? s.chainStart : undefined}>
                       <button aria-pressed={hlGroup === g.id} onClick={() => { setHlGroup(hlGroup === g.id ? null : g.id); setHlOcc(null); setSelected(g.id); }} style={{ ['--c' as string]: g.color }}>
                         <span className={s.swatch} />
                         <span>{g.name}</span>
+                        <span className={s.catTag}>{CATEGORY_LABELS[getGroupDef(g.id)!.category].sub}</span>
                         <span className="mono faint">{g.count} {g.count === 1 ? 'ocorrência' : 'ocorrências'}</span>
                       </button>
                       {hlGroup === g.id && g.count > 1 && (
@@ -131,17 +132,25 @@ export default function FunctionalGroupsPage() {
       </section>
 
       <div className={s.library}>
-        <nav className={`panel ${s.list}`} aria-label="Biblioteca de grupos">
-          {FUNCTIONAL_GROUPS.map((g) => (
-            <button key={g.id} aria-current={selected === g.id} onClick={() => setSelected(g.id)} style={{ ['--c' as string]: g.color }}>
-              <span className={s.swatch} />
-              {g.name}
-              {groups?.some((x) => x.id === g.id) && <span className={s.present}>presente</span>}
-            </button>
+        <nav className={`panel ${s.list}`} aria-label="Funções orgânicas e classificações da cadeia">
+          {(Object.keys(CATEGORY_LABELS) as GroupCategory[]).map((cat) => (
+            <div key={cat} className={s.listSection}>
+              <div className={s.listHeading}>{CATEGORY_LABELS[cat].heading}</div>
+              {FUNCTIONAL_GROUPS.filter((g) => g.category === cat).map((g) => (
+                <button key={g.id} aria-current={selected === g.id} onClick={() => setSelected(g.id)} style={{ ['--c' as string]: g.color }}>
+                  <span className={s.swatch} />
+                  {g.name}
+                  {groups?.some((x) => x.id === g.id) && <span className={s.present}>presente</span>}
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
 
         <article className={`panel ${s.detail}`}>
+          <p className={s.kind}>
+            {CATEGORY_LABELS[def.category].kind} · {CATEGORY_LABELS[def.category].sub}
+          </p>
           <h2>{def.name}</h2>
           <p className={s.general}>{def.generalStructure}</p>
           <dl className={s.facts}>
@@ -151,7 +160,7 @@ export default function FunctionalGroupsPage() {
             <dd>{def.characteristics}</dd>
             <dt>Propriedades relevantes</dt>
             <dd>{def.properties}</dd>
-            <dt>Padrão SMARTS</dt>
+            <dt>{def.category === 'insaturacao' || def.category === 'aromatico' ? 'Padrão SMARTS' : 'Grupo funcional (SMARTS)'}</dt>
             <dd>
               {def.smarts.map((sm) => (
                 <code key={sm} className={s.smarts}>
@@ -182,3 +191,8 @@ export default function FunctionalGroupsPage() {
     </div>
   );
 }
+
+const isChain = (id: string) => {
+  const c = getGroupDef(id)?.category;
+  return c === 'insaturacao' || c === 'aromatico';
+};

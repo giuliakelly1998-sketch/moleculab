@@ -91,3 +91,19 @@ describe('ocorrências de amida', () => {
     expect(a.atoms.filter((x) => b.atoms.includes(x))).toEqual([]);
   });
 });
+
+describe('fenol', () => {
+  it('o destaque do fenol inclui a hidroxila e o anel aromático', () => {
+    const m = R.get_mol('CC(=O)Nc1ccc(O)cc1');
+    const phenol = detectFunctionalGroups(R, m).find((g) => g.id === 'phenol')!;
+    m.delete();
+    expect(phenol.count).toBe(1);
+    expect(phenol.atoms).toHaveLength(7); // O + 6 carbonos do anel
+  });
+  it('hidroquinona: duas hidroxilas fenólicas', () => {
+    const m = R.get_mol('Oc1ccc(O)cc1');
+    const phenol = detectFunctionalGroups(R, m).find((g) => g.id === 'phenol')!;
+    m.delete();
+    expect(phenol.count).toBe(2);
+  });
+});

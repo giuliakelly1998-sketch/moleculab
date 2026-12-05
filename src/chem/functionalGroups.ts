@@ -1,5 +1,9 @@
 /**
- * Definições de grupos funcionais por SMARTS.
+ * Funções orgânicas (e classificações da cadeia) reconhecidas por SMARTS.
+ *
+ * Álcool, fenol, éter etc. são funções orgânicas, cada uma caracterizada por um grupo
+ * funcional. Alceno, alcino (insaturações) e anel aromático (núcleo aromático) não são
+ * funções: descrevem a cadeia carbônica e ficam numa categoria à parte.
  *
  * O reconhecimento é estrutural (correspondência de subestrutura no RDKit),
  * nunca pelo nome da substância. Os padrões foram escritos para evitar falsos
@@ -7,9 +11,20 @@
  * amida ≠ amina, nitro ≠ amina. Os casos de validação estão em
  * tests/functionalGroups.test.ts.
  */
+export type GroupCategory = 'oxigenada' | 'nitrogenada' | 'halogenada' | 'insaturacao' | 'aromatico';
+
+export const CATEGORY_LABELS: Record<GroupCategory, { kind: string; sub: string; heading: string }> = {
+  oxigenada: { kind: 'Função orgânica', sub: 'Oxigenada', heading: 'Funções oxigenadas' },
+  nitrogenada: { kind: 'Função orgânica', sub: 'Nitrogenada', heading: 'Funções nitrogenadas' },
+  halogenada: { kind: 'Função orgânica', sub: 'Halogenada', heading: 'Funções halogenadas' },
+  insaturacao: { kind: 'Classificação da cadeia', sub: 'Tipo de insaturação', heading: 'Cadeia: insaturações' },
+  aromatico: { kind: 'Classificação da cadeia', sub: 'Núcleo aromático', heading: 'Cadeia: núcleo aromático' },
+};
+
 export interface FunctionalGroupDef {
   id: string;
   name: string;
+  category: GroupCategory;
   /** SMARTS usados (a união dos matches define as ocorrências). */
   smarts: string[];
   /**
@@ -35,6 +50,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'alcohol',
     name: 'Álcool',
+    category: 'oxigenada',
     smarts: ['[OX2H1][CX4]'],
     generalStructure: 'R–OH (OH ligado a carbono sp³)',
     nomenclature: 'Sufixo "-ol" (etanol, propan-2-ol); como substituinte, "hidróxi-". Classificados em primários, secundários e terciários pelo carbono que porta o OH.',
@@ -51,7 +67,10 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'phenol',
     name: 'Fenol',
-    smarts: ['[OX2H1][c]'],
+    category: 'oxigenada',
+    // O fenol é a hidroxila ligada ao anel aromático: o anel faz parte do grupo.
+    smarts: ['[OX2H1]c1aaaaa1'],
+    countBy: 0,
     generalStructure: 'Ar–OH (OH ligado diretamente a anel aromático)',
     nomenclature: 'Derivados nomeados a partir de "fenol" (4-metilfenol); "hidróxi-" como substituinte.',
     characteristics: 'Mais ácidos que álcoois (pKa ≈ 10) pela estabilização do fenóxido por ressonância. Anel ativado para substituição eletrofílica (orto/para).',
@@ -67,6 +86,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'ether',
     name: 'Éter',
+    category: 'oxigenada',
     smarts: ['[OD2;!$(O[#6]=[O,S,N]);!$(O[#1])]([#6])[#6]'],
     generalStructure: 'R–O–R′',
     nomenclature: 'Substitutiva: "alcóxi-" + hidrocarboneto (metoxietano); funcional: "éter dietílico".',
@@ -83,6 +103,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'aldehyde',
     name: 'Aldeído',
+    category: 'oxigenada',
     smarts: ['[CX3;H1,H2;!$(C(=O)[#7,#8,#16,F,Cl,Br,I])]=[OX1]'],
     generalStructure: 'R–CHO',
     nomenclature: 'Sufixo "-al" (etanal); "-carbaldeído" quando ligado a anel.',
@@ -99,6 +120,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'ketone',
     name: 'Cetona',
+    category: 'oxigenada',
     smarts: ['[#6][CX3](=[OX1])[#6]'],
     generalStructure: 'R–CO–R′',
     nomenclature: 'Sufixo "-ona" (propanona, butan-2-ona); "oxo-" como substituinte.',
@@ -115,6 +137,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'carboxylic-acid',
     name: 'Ácido carboxílico',
+    category: 'oxigenada',
     smarts: ['[CX3](=O)[OX2H1,OX1-]'],
     generalStructure: 'R–COOH (ou carboxilato R–COO⁻)',
     nomenclature: '"Ácido ... -oico" (ácido etanoico); sais: "-oato".',
@@ -131,6 +154,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'ester',
     name: 'Éster',
+    category: 'oxigenada',
     smarts: ['[CX3;!$(C(=O)[OX2][CX3]=O)](=O)[OX2H0][#6;!$(C=O)]'],
     generalStructure: 'R–COO–R′',
     nomenclature: '"-oato de alquila" (etanoato de etila).',
@@ -147,6 +171,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'amine',
     name: 'Amina',
+    category: 'nitrogenada',
     smarts: ['[NX3;!$(N[#6,#16,#15]=[#8,#16,#7]);!$(N[#7,#8]);!$([N+]);!$(N#*);!$(N=*)][#6]'],
     countBy: 0,
     generalStructure: 'R–NH₂, R₂NH, R₃N',
@@ -164,6 +189,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'amide',
     name: 'Amida',
+    category: 'nitrogenada',
     // [#7X3]/[#6X3] incluem átomos aromáticos: lactamas em anéis aromatizados pelo RDKit (ex.: cafeína).
     smarts: ['[#7X3][#6X3]=[OX1]'],
     countBy: 1,
@@ -183,6 +209,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'nitrile',
     name: 'Nitrila',
+    category: 'nitrogenada',
     smarts: ['[NX1]#[CX2]'],
     generalStructure: 'R–C≡N',
     nomenclature: 'Sufixo "-nitrila" (etanonitrila); "ciano-" como substituinte.',
@@ -199,6 +226,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'nitro',
     name: 'Nitrocomposto',
+    category: 'nitrogenada',
     smarts: ['[$([NX3](=O)=O),$([NX3+](=O)[O-])][#6]'],
     generalStructure: 'R–NO₂',
     nomenclature: 'Prefixo "nitro-" (nitrometano, nitrobenzeno).',
@@ -215,6 +243,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'halide',
     name: 'Haleto orgânico',
+    category: 'halogenada',
     smarts: ['[#6;!$([#6]=[O,S])][F,Cl,Br,I]'],
     generalStructure: 'R–X (X = F, Cl, Br, I)',
     nomenclature: 'Prefixos "fluoro-, cloro-, bromo-, iodo-" (clorometano, 2-bromopropano).',
@@ -231,6 +260,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'alkene',
     name: 'Alceno',
+    category: 'insaturacao',
     smarts: ['[CX3]=[CX3]'],
     generalStructure: 'C=C (não aromática)',
     nomenclature: 'Sufixo "-eno" com localizador (but-2-eno); isomeria E/Z.',
@@ -247,6 +277,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'alkyne',
     name: 'Alcino',
+    category: 'insaturacao',
     smarts: ['[CX2]#[CX2]'],
     generalStructure: 'C≡C',
     nomenclature: 'Sufixo "-ino" (etino, but-1-ino).',
@@ -263,6 +294,7 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
   {
     id: 'aromatic',
     name: 'Anel aromático',
+    category: 'aromatico',
     smarts: ['a1aaaaa1', 'a1aaaa1'],
     generalStructure: 'Anel cíclico, planar, conjugado com 4n + 2 elétrons π (regra de Hückel)',
     nomenclature: 'Derivados do benzeno (metilbenzeno = tolueno), heteroaromáticos (piridina, furano, tiofeno).',

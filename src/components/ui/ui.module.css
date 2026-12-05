@@ -84,7 +84,7 @@
 }
 .pageHeader h1 { font-size: 24px; }
 .pageHeader > div:first-child { flex: 1 1 420px; min-width: 0; }
-.pageHeader p { color: var(--ink-2); margin-top: 4px; max-width: none; text-align: justify; hyphens: auto; }
+.pageHeader p { color: var(--ink-2); margin-top: 4px; max-width: none; text-align: justify; hyphens: manual; }
 
 .kv {
   display: grid;

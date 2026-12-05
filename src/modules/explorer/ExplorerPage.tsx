@@ -75,7 +75,7 @@ export default function ExplorerPage() {
 
   return (
     <div>
-      <PageHeader title="Explorador molecular" description="Busque uma substância e explore a estrutura em 2D e 3D, com identificação de átomos, ligações e grupos funcionais." />
+      <PageHeader title="Explorador molecular" description="Busque uma substância e explore a estrutura em 2D e 3D, com identificação de átomos, ligações e funções orgânicas." />
       <SearchBar initial={m.lastQuery?.text ?? ''} initialMode={m.lastQuery?.mode} busy={m.status === 'loading'} onSearch={onSearch} />
 
       <div style={{ marginTop: 16 }}>
@@ -179,14 +179,14 @@ export default function ExplorerPage() {
 
             <div className={s.groups}>
               <div className={s.groupsHead}>
-                <h2>Grupos funcionais</h2>
+                <h2>Funções orgânicas e cadeia</h2>
                 <Link to="/functional-groups" className="faint" style={{ fontSize: 13 }}>
                   Detalhes <Icon name="arrow" size={12} />
                 </Link>
               </div>
               {m.analysisStatus === 'loading' && <Spinner label="Analisando estrutura com RDKit…" />}
               {m.analysisStatus === 'error' && <Notice kind="warn">{m.analysisError}</Notice>}
-              {m.analysis && m.analysis.groups.length === 0 && <p className="faint">Nenhum dos 15 grupos da biblioteca foi reconhecido nesta estrutura.</p>}
+              {m.analysis && m.analysis.groups.length === 0 && <p className="faint">Nenhuma das funções orgânicas da biblioteca foi reconhecida nesta estrutura.</p>}
               {m.analysis && m.analysis.groups.length > 0 && (
                 <div className={s.chips}>
                   {m.analysis.groups.map((g) => (

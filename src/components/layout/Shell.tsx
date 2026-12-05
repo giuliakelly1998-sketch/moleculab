@@ -8,7 +8,7 @@ const NAV: { to: string; label: string; icon: string; end?: boolean }[] = [
   { to: '/', label: 'Início', icon: 'overview', end: true },
   { to: '/explorer', label: 'Explorador molecular', icon: 'explorer' },
   { to: '/properties', label: 'Propriedades químicas', icon: 'properties' },
-  { to: '/functional-groups', label: 'Grupos funcionais', icon: 'groups' },
+  { to: '/functional-groups', label: 'Funções orgânicas', icon: 'groups' },
   { to: '/calculator', label: 'Calculadora química', icon: 'calculator' },
   { to: '/elements', label: 'Tabela periódica', icon: 'table' },
   { to: '/knowledge', label: 'Base de conhecimento', icon: 'knowledge' },

@@ -23,7 +23,7 @@ const FEATURED = [
 const MODULES = [
   { to: '/explorer', icon: 'explorer', title: 'Explorador molecular', text: 'Busca na PubChem e visualização 2D/3D interativa.' },
   { to: '/properties', icon: 'properties', title: 'Propriedades químicas', text: 'Propriedades com fonte e natureza do dado.' },
-  { to: '/functional-groups', icon: 'groups', title: 'Grupos funcionais', text: '15 grupos reconhecidos por SMARTS no RDKit.' },
+  { to: '/functional-groups', icon: 'groups', title: 'Funções orgânicas', text: '12 funções orgânicas e a classificação da cadeia, por SMARTS no RDKit.' },
   { to: '/calculator', icon: 'calculator', title: 'Calculadora química', text: '18 calculadoras com verificação dimensional.' },
   { to: '/elements', icon: 'table', title: 'Tabela periódica', text: '118 elementos com propriedades e célula unitária 3D.' },
   { to: '/knowledge', icon: 'knowledge', title: 'Base de conhecimento', text: 'Conteúdos com equações e referências.' },
@@ -48,7 +48,7 @@ export default function OverviewPage() {
             </div>
           </div>
           <p className={s.slogan}>Explore a Química em escala molecular.</p>
-          <p className={s.lede}>Estruturas, propriedades, grupos funcionais e cálculos químicos em um só lugar, com a origem de cada dado sempre visível.</p>
+          <p className={s.lede}>Estruturas, propriedades, funções orgânicas e cálculos químicos em um só lugar, com a origem de cada dado sempre visível.</p>
           <div className={s.search}>
             <SearchBar size="lg" onSearch={go} />
           </div>
