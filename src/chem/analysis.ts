@@ -97,6 +97,8 @@ export interface SvgOptions {
   highlightAtoms?: number[];
   highlightBonds?: number[];
   highlightColor?: [number, number, number];
+  /** Destaque por ocorrência: cada uma com sua cor; átomos compartilhados recebem as duas cores. */
+  highlightSets?: { atoms: number[]; bonds: number[]; color: [number, number, number] }[];
   darkInk?: boolean;
 }
 
@@ -115,7 +117,17 @@ export function drawSvg(rdkit: RDKitModule, rec: MoleculeRecord, o: SvgOptions):
       addStereoAnnotation: true,
       clearBackground: false,
     };
-    if (o.highlightAtoms?.length) {
+    if (o.highlightSets?.length) {
+      const atomCols: Record<number, number[][]> = {};
+      const bondCols: Record<number, number[][]> = {};
+      for (const set of o.highlightSets) {
+        const c = set.color.map((x) => x / 255);
+        for (const a of set.atoms) (atomCols[a] ??= []).push(c);
+        for (const b of set.bonds) (bondCols[b] ??= []).push(c);
+      }
+      details.highlightAtomMultipleColors = atomCols;
+      details.highlightBondMultipleColors = bondCols;
+    } else if (o.highlightAtoms?.length) {
       details.atoms = o.highlightAtoms;
       details.bonds = o.highlightBonds ?? [];
       const c = (o.highlightColor ?? [80, 220, 230]).map((x) => x / 255);

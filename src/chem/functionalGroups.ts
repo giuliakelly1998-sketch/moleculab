@@ -38,6 +38,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Etanol', query: 'ethanol', smiles: 'CCO' },
       { namePt: 'Propan-2-ol', query: '2-propanol', smiles: 'CC(C)O' },
+      { namePt: 'Glicerol', query: 'glycerol', smiles: 'OCC(O)CO' },
+      { namePt: 'Mentol', query: 'menthol', smiles: 'CC(C)C1CCC(C)CC1O' },
     ],
     color: '#5BC0EB',
   },
@@ -52,6 +54,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Fenol', query: 'phenol', smiles: 'Oc1ccccc1' },
       { namePt: 'Paracetamol', query: 'acetaminophen', smiles: 'CC(=O)Nc1ccc(O)cc1' },
+      { namePt: 'Timol', query: 'thymol', smiles: 'Cc1ccc(C(C)C)c(O)c1' },
+      { namePt: 'Hidroquinona', query: 'hydroquinone', smiles: 'Oc1ccc(O)cc1' },
     ],
     color: '#9B8CFF',
   },
@@ -66,6 +70,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Éter dietílico', query: 'diethyl ether', smiles: 'CCOCC' },
       { namePt: 'Anisol', query: 'anisole', smiles: 'COc1ccccc1' },
+      { namePt: 'Tetra-hidrofurano (THF)', query: 'tetrahydrofuran', smiles: 'C1CCOC1' },
+      { namePt: '1,4-Dioxano', query: '1,4-dioxane', smiles: 'C1COCCO1' },
     ],
     color: '#7FD1AE',
   },
@@ -80,6 +86,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Etanal (acetaldeído)', query: 'acetaldehyde', smiles: 'CC=O' },
       { namePt: 'Benzaldeído', query: 'benzaldehyde', smiles: 'O=Cc1ccccc1' },
+      { namePt: 'Metanal (formaldeído)', query: 'formaldehyde', smiles: 'C=O' },
+      { namePt: 'Vanilina', query: 'vanillin', smiles: 'COc1cc(C=O)ccc1O' },
     ],
     color: '#FFB86B',
   },
@@ -94,6 +102,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Propanona (acetona)', query: 'acetone', smiles: 'CC(C)=O' },
       { namePt: 'Ciclo-hexanona', query: 'cyclohexanone', smiles: 'O=C1CCCCC1' },
+      { namePt: 'Butanona', query: 'butanone', smiles: 'CCC(C)=O' },
+      { namePt: 'Benzofenona', query: 'benzophenone', smiles: 'O=C(c1ccccc1)c1ccccc1' },
     ],
     color: '#F38BA8',
   },
@@ -108,6 +118,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Ácido acético', query: 'acetic acid', smiles: 'CC(=O)O' },
       { namePt: 'Ácido benzoico', query: 'benzoic acid', smiles: 'OC(=O)c1ccccc1' },
+      { namePt: 'Ácido metanoico (fórmico)', query: 'formic acid', smiles: 'OC=O' },
+      { namePt: 'Ibuprofeno', query: 'ibuprofen', smiles: 'CC(C)Cc1ccc(C(C)C(=O)O)cc1' },
     ],
     color: '#FF6B9A',
   },
@@ -122,6 +134,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Acetato de etila', query: 'ethyl acetate', smiles: 'CCOC(C)=O' },
       { namePt: 'Ácido acetilsalicílico', query: 'aspirin', smiles: 'CC(=O)Oc1ccccc1C(=O)O' },
+      { namePt: 'Benzoato de metila', query: 'methyl benzoate', smiles: 'COC(=O)c1ccccc1' },
+      { namePt: 'Salicilato de metila', query: 'methyl salicylate', smiles: 'COC(=O)c1ccccc1O' },
     ],
     color: '#E5C07B',
   },
@@ -137,6 +151,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Metilamina', query: 'methylamine', smiles: 'CN' },
       { namePt: 'Anilina', query: 'aniline', smiles: 'Nc1ccccc1' },
+      { namePt: 'Trietilamina', query: 'triethylamine', smiles: 'CCN(CC)CC' },
+      { namePt: 'Dopamina', query: 'dopamine', smiles: 'NCCc1ccc(O)c(O)c1' },
     ],
     color: '#61AFEF',
   },
@@ -153,6 +169,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Acetamida', query: 'acetamide', smiles: 'CC(N)=O' },
       { namePt: 'Paracetamol', query: 'acetaminophen', smiles: 'CC(=O)Nc1ccc(O)cc1' },
+      { namePt: 'Dimetilformamida (DMF)', query: 'dimethylformamide', smiles: 'CN(C)C=O' },
+      { namePt: 'Benzamida', query: 'benzamide', smiles: 'NC(=O)c1ccccc1' },
     ],
     color: '#56B6C2',
   },
@@ -167,6 +185,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Acetonitrila', query: 'acetonitrile', smiles: 'CC#N' },
       { namePt: 'Benzonitrila', query: 'benzonitrile', smiles: 'N#Cc1ccccc1' },
+      { namePt: 'Propanonitrila', query: 'propionitrile', smiles: 'CCC#N' },
+      { namePt: 'Acrilonitrila', query: 'acrylonitrile', smiles: 'C=CC#N' },
     ],
     color: '#98C379',
   },
@@ -181,6 +201,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Nitrometano', query: 'nitromethane', smiles: 'C[N+](=O)[O-]' },
       { namePt: 'Nitrobenzeno', query: 'nitrobenzene', smiles: 'O=[N+]([O-])c1ccccc1' },
+      { namePt: 'Nitroetano', query: 'nitroethane', smiles: 'CC[N+](=O)[O-]' },
+      { namePt: '4-Nitrofenol', query: '4-nitrophenol', smiles: 'Oc1ccc(cc1)[N+](=O)[O-]' },
     ],
     color: '#D19A66',
   },
@@ -195,6 +217,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Clorofórmio', query: 'chloroform', smiles: 'ClC(Cl)Cl' },
       { namePt: 'Clorobenzeno', query: 'chlorobenzene', smiles: 'Clc1ccccc1' },
+      { namePt: 'Diclorometano', query: 'dichloromethane', smiles: 'ClCCl' },
+      { namePt: 'Bromoetano', query: 'bromoethane', smiles: 'CCBr' },
     ],
     color: '#C678DD',
   },
@@ -209,6 +233,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Eteno', query: 'ethylene', smiles: 'C=C' },
       { namePt: 'Limoneno', query: 'limonene', smiles: 'CC1=CCC(CC1)C(C)=C' },
+      { namePt: 'Propeno', query: 'propene', smiles: 'CC=C' },
+      { namePt: 'Estireno', query: 'styrene', smiles: 'C=Cc1ccccc1' },
     ],
     color: '#8BE9FD',
   },
@@ -223,6 +249,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Etino (acetileno)', query: 'acetylene', smiles: 'C#C' },
       { namePt: 'Propino', query: 'propyne', smiles: 'CC#C' },
+      { namePt: 'But-2-ino', query: '2-butyne', smiles: 'CC#CC' },
+      { namePt: 'Fenilacetileno', query: 'phenylacetylene', smiles: 'C#Cc1ccccc1' },
     ],
     color: '#BD93F9',
   },
@@ -237,6 +265,8 @@ export const FUNCTIONAL_GROUPS: FunctionalGroupDef[] = [
     examples: [
       { namePt: 'Benzeno', query: 'benzene', smiles: 'c1ccccc1' },
       { namePt: 'Piridina', query: 'pyridine', smiles: 'c1ccncc1' },
+      { namePt: 'Tolueno', query: 'toluene', smiles: 'Cc1ccccc1' },
+      { namePt: 'Naftaleno', query: 'naphthalene', smiles: 'c1ccc2ccccc2c1' },
     ],
     color: '#F1FA8C',
   },

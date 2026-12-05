@@ -99,15 +99,9 @@ export function Shell({ children }: { children: ReactNode }) {
           {item('/settings', 'Configurações', 'settings')}
         </nav>
         <div className={s.sidebarFoot}>
-          <p className={s.footText}>
-            Dados: PubChem (NCBI) · RDKit · 3Dmol.js
-          </p>
-          <div className={s.footRow}>
-            <span className={`mono ${s.version}`}>v{__APP_VERSION__}</span>
-            <button type="button" className={s.collapseBtn} onClick={toggleCollapsed} aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'} title={collapsed ? 'Expandir menu' : 'Recolher menu'} aria-pressed={collapsed}>
-              <Icon name="sidebar" size={16} />
-            </button>
-          </div>
+          <button type="button" className={s.collapseBtn} onClick={toggleCollapsed} aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'} title={collapsed ? 'Expandir menu' : 'Recolher menu'} aria-pressed={collapsed}>
+            <Icon name="sidebar" size={16} />
+          </button>
         </div>
       </aside>
       <main className={s.main} id="conteudo">

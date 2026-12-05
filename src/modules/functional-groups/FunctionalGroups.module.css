@@ -42,9 +42,15 @@
 .facts dt { color: var(--ink-3); padding-right: 16px; }
 .smarts { display: block; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 8px; margin-bottom: 6px; overflow-wrap: anywhere; }
 .exTitle { font-size: 14px; margin: 20px 0 10px; }
-.examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.examples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1280px) { .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .examples { grid-template-columns: minmax(0, 1fr); } }
 .example { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; background: var(--bg-elev); }
 .exFoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; }
+.exFoot { flex-direction: column; align-items: stretch; gap: 8px; }
+.exFoot > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exFoot > :global(.btn) { align-self: flex-start; }
+.example { display: flex; flex-direction: column; justify-content: space-between; }
 
 @media (max-width: 900px) {
   .analyzerBody { grid-template-columns: minmax(0, 1fr); }
@@ -54,3 +60,16 @@
   .facts dt { padding-bottom: 0; border-top: 1px solid var(--border); }
   .facts dd { border-top: 0; padding-top: 4px; }
 }
+
+.occs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 2px 22px; }
+.found .occ {
+  width: auto;
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2);
+  font-size: 13px; cursor: pointer;
+}
+.found .occ .swatch { border-radius: 50%; }
+.found .occ:hover { border-color: var(--c); color: var(--ink); }
+.found .occ[aria-pressed='true'] { border-color: var(--c); color: var(--ink); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }

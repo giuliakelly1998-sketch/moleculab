@@ -12,6 +12,8 @@ interface Props {
   highlightAtoms?: number[];
   highlightBonds?: number[];
   highlightColor?: string;
+  /** Ocorrências destacadas separadamente, cada uma com sua cor. */
+  highlightSets?: { atoms: number[]; bonds: number[]; color: string }[];
 }
 
 const hexToRgb = (h: string): [number, number, number] => {
@@ -20,7 +22,7 @@ const hexToRgb = (h: string): [number, number, number] => {
 };
 
 /** Desenho 2D gerado pelo RDKit, com destaque de átomos/ligações. */
-export function Structure2D({ record, width = 520, height = 380, highlightAtoms, highlightBonds, highlightColor }: Props) {
+export function Structure2D({ record, width = 520, height = 380, highlightAtoms, highlightBonds, highlightColor, highlightSets }: Props) {
   const { rdkit, status } = useRDKit();
   const { settings } = useAppData();
   const svg = useMemo(() => {
@@ -32,12 +34,13 @@ export function Structure2D({ record, width = 520, height = 380, highlightAtoms,
         highlightAtoms,
         highlightBonds,
         highlightColor: highlightColor ? hexToRgb(highlightColor) : undefined,
+        highlightSets: highlightSets?.map((h) => ({ atoms: h.atoms, bonds: h.bonds, color: hexToRgb(h.color) })),
         darkInk: settings.theme === 'dark',
       });
     } catch {
       return null;
     }
-  }, [rdkit, record, width, height, highlightAtoms, highlightBonds, highlightColor, settings.theme]);
+  }, [rdkit, record, width, height, highlightAtoms, highlightBonds, highlightColor, highlightSets, settings.theme]);
 
   if (status === 'error') return <Notice kind="warn" title="RDKit indisponível">Não foi possível gerar o desenho 2D.</Notice>;
   if (!rdkit) return <Spinner label="Carregando RDKit…" />;

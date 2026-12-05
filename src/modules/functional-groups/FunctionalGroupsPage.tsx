@@ -24,6 +24,7 @@ export default function FunctionalGroupsPage() {
   const [testRec, setTestRec] = useState<MoleculeRecord | null>(null);
   const [testError, setTestError] = useState<string | null>(null);
   const [hlGroup, setHlGroup] = useState<string | null>(null);
+  const [hlOcc, setHlOcc] = useState<number | null>(null);
 
   const subject = testRec ?? m.record;
   const groups: GroupMatch[] | null = useMemo(() => {
@@ -41,6 +42,7 @@ export default function FunctionalGroupsPage() {
       const canonical = sanitizeSmiles(rdkit, smilesInput);
       setTestRec({ key: `test:${canonical}`, source: 'rdkit-local', title: canonical, smiles: canonical, query: { text: smilesInput, type: 'smiles' }, retrievedAt: new Date().toISOString() });
       setHlGroup(null);
+      setHlOcc(null);
     } catch (err) {
       setTestError(toUserMessage(err));
     }
@@ -48,6 +50,12 @@ export default function FunctionalGroupsPage() {
 
   const def = getGroupDef(selected)!;
   const hl = groups?.find((g) => g.id === hlGroup);
+  const occColors = hl ? occurrenceColors(hl.color, hl.occurrences.length) : [];
+  const hlSets = hl
+    ? hl.occurrences
+        .map((o, i) => ({ atoms: o.atoms, bonds: o.bonds, color: occColors[i] }))
+        .filter((_, i) => hlOcc === null || hlOcc === i)
+    : undefined;
 
   return (
     <div>
@@ -70,7 +78,7 @@ export default function FunctionalGroupsPage() {
         <div className={s.analyzerBody}>
           <div className={s.drawing}>
             {subject ? (
-              <Structure2D record={subject} width={460} height={320} highlightAtoms={hl?.atoms} highlightBonds={hl?.bonds} highlightColor={hl?.color} />
+              <Structure2D record={subject} width={460} height={320} highlightSets={hlSets} />
             ) : (
               <p className="faint" style={{ fontSize: 14, textAlign: 'center' }}>A estrutura aparece aqui.</p>
             )}
@@ -94,17 +102,29 @@ export default function FunctionalGroupsPage() {
                 <ul className={s.found}>
                   {groups.map((g) => (
                     <li key={g.id}>
-                      <button aria-pressed={hlGroup === g.id} onClick={() => { setHlGroup(hlGroup === g.id ? null : g.id); setSelected(g.id); }} style={{ ['--c' as string]: g.color }}>
+                      <button aria-pressed={hlGroup === g.id} onClick={() => { setHlGroup(hlGroup === g.id ? null : g.id); setHlOcc(null); setSelected(g.id); }} style={{ ['--c' as string]: g.color }}>
                         <span className={s.swatch} />
                         <span>{g.name}</span>
                         <span className="mono faint">{g.count} {g.count === 1 ? 'ocorrência' : 'ocorrências'}</span>
                       </button>
+                      {hlGroup === g.id && g.count > 1 && (
+                        <div className={s.occs} role="group" aria-label={`Ocorrências de ${g.name}`}>
+                          {g.occurrences.map((_, i) => (
+                            <button key={i} type="button" className={s.occ} aria-pressed={hlOcc === i} onClick={() => setHlOcc(hlOcc === i ? null : i)} style={{ ['--c' as string]: occColors[i] }}>
+                              <span className={s.swatch} />
+                              {g.name} {i + 1}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-            <p className="faint" style={{ fontSize: 12 }}>Clique em um grupo para destacar seus átomos na estrutura.</p>
+            <p className="faint" style={{ fontSize: 12 }}>
+              Clique em um grupo para destacar seus átomos. Quando há mais de uma ocorrência, cada uma ganha uma cor; clique em uma delas para vê-la sozinha. Átomos compartilhados aparecem com as duas cores.
+            </p>
           </div>
         </div>
       </section>
@@ -145,7 +165,7 @@ export default function FunctionalGroupsPage() {
               <div key={ex.query} className={s.example}>
                 <div className="svg-host" dangerouslySetInnerHTML={{ __html: rdkit ? svgFromSmiles(rdkit, ex.smiles, 220, 150, settings.theme === 'dark') ?? '' : '' }} />
                 <div className={s.exFoot}>
-                  <span>{ex.namePt}</span>
+                  <span title={ex.namePt}>{ex.namePt}</span>
                   <button className="btn btn-sm" onClick={() => nav(`/explorer?q=${encodeURIComponent(ex.query)}`)}>
                     Explorer <Icon name="arrow" size={12} />
                   </button>
@@ -160,4 +180,15 @@ export default function FunctionalGroupsPage() {
       </div>
     </div>
   );
+}
+
+/** Cores distintas para cada ocorrência: a primeira é a cor do grupo; as seguintes contrastam com ela. */
+const OCC_PALETTE = ['#F2B84B', '#EF5FB6', '#3DDC97', '#8B6CFF', '#FF8A5B', '#5BC0EB', '#E5E7EB'];
+function occurrenceColors(base: string, n: number): string[] {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const b = rgb(base);
+  const far = OCC_PALETTE.filter((c) => Math.hypot(...rgb(c).map((v, i) => v - b[i])) > 110);
+  const out = [base];
+  for (let i = 1; i < n; i++) out.push(far[(i - 1) % far.length]);
+  return out;
 }

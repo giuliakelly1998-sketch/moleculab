@@ -127,6 +127,7 @@ export default function SettingsPage() {
         <p className="muted" style={{ fontSize: 14 }}>
           Identificadores, estruturas e propriedades computadas vêm da PubChem (NCBI/NIH) via PUG REST; dados experimentais vêm das anotações PUG View, cada um com a fonte original. Descritores e grupos funcionais são calculados no navegador com RDKit (WebAssembly). Visualização 3D: 3Dmol.js. Gráficos: Plotly.js. Massas atômicas: IUPAC/CIAAW 2021. Constantes: CODATA 2018.
         </p>
+        <p className="faint mono" style={{ fontSize: 12, marginTop: 10 }}>MOLECULAB v{__APP_VERSION__} · THE BYTE LAB</p>
       </section>
       </div>
     </div>
