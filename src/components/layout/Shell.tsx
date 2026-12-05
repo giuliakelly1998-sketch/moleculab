@@ -25,9 +25,18 @@ export function Logo({ size = 30 }: { size?: number }) {
   );
 }
 
+const COLLAPSE_KEY = 'moleculab:sidebar-collapsed';
+function readCollapsed() {
+  try {
+    return localStorage.getItem(COLLAPSE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 function Brand() {
   return (
-    <Link to="/" className={s.brand} aria-label="MOLECULAB — início">
+    <Link to="/" className={s.brand} aria-label="MOLECULAB — início" title="MOLECULAB — início">
       <Logo />
       <span className={s.brandText}>
         <span className={s.brandName}>MOLECULAB</span>
@@ -39,6 +48,17 @@ function Brand() {
 
 export function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(readCollapsed);
+  const toggleCollapsed = () => {
+    setCollapsed((c) => {
+      try {
+        localStorage.setItem(COLLAPSE_KEY, c ? '0' : '1');
+      } catch {
+        /* armazenamento indisponível: vale só nesta sessão */
+      }
+      return !c;
+    });
+  };
   const loc = useLocation();
   const { favorites } = useAppData();
   useEffect(() => setOpen(false), [loc.pathname]);
@@ -51,8 +71,16 @@ export function Shell({ children }: { children: ReactNode }) {
 
   const link = ({ isActive }: { isActive: boolean }) => `${s.link} ${isActive ? s.active : ''}`;
 
+  const item = (to: string, label: string, icon: string, end?: boolean, extra?: ReactNode) => (
+    <NavLink key={to} to={to} end={end} className={link} title={collapsed ? label : undefined} aria-label={collapsed ? label : undefined}>
+      <Icon name={icon} size={18} />
+      <span className={s.linkLabel}>{label}</span>
+      {extra}
+    </NavLink>
+  );
+
   return (
-    <div className={s.shell}>
+    <div className={`${s.shell} ${collapsed ? s.collapsed : ''}`}>
       <div className={s.topbar}>
         <Brand />
         <button className="btn btn-ghost" onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open}>
@@ -63,29 +91,23 @@ export function Shell({ children }: { children: ReactNode }) {
       <aside className={`${s.sidebar} ${open ? s.open : ''}`} aria-label="Navegação principal">
         <Brand />
         <nav className={s.nav}>
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={link}>
-              <Icon name={n.icon} size={18} />
-              {n.label}
-            </NavLink>
-          ))}
+          {item(NAV[0].to, NAV[0].label, NAV[0].icon, NAV[0].end)}
+          <div className={s.navGroup}>Ferramentas</div>
+          {NAV.slice(1).map((n) => item(n.to, n.label, n.icon, n.end))}
           <div className={s.navGroup}>Seu espaço</div>
-          <NavLink to="/favorites" className={link}>
-            <Icon name="favorites" size={18} />
-            Favoritos
-            {favorites.length > 0 && <span className={s.count}>{favorites.length}</span>}
-          </NavLink>
-          <NavLink to="/settings" className={link}>
-            <Icon name="settings" size={18} />
-            Configurações
-          </NavLink>
+          {item('/favorites', 'Favoritos', 'favorites', false, favorites.length > 0 ? <span className={s.count}>{favorites.length}</span> : undefined)}
+          {item('/settings', 'Configurações', 'settings')}
         </nav>
         <div className={s.sidebarFoot}>
-          Explore a Química em escala molecular.
-          <br />
-          Dados: PubChem (NCBI) · RDKit · 3Dmol.js
-          <br />
-          <span className="mono">v{__APP_VERSION__}</span>
+          <p className={s.footText}>
+            Dados: PubChem (NCBI) · RDKit · 3Dmol.js
+          </p>
+          <div className={s.footRow}>
+            <span className={`mono ${s.version}`}>v{__APP_VERSION__}</span>
+            <button type="button" className={s.collapseBtn} onClick={toggleCollapsed} aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'} title={collapsed ? 'Expandir menu' : 'Recolher menu'} aria-pressed={collapsed}>
+              <Icon name="sidebar" size={16} />
+            </button>
+          </div>
         </div>
       </aside>
       <main className={s.main} id="conteudo">

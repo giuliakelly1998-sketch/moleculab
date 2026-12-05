@@ -150,6 +150,7 @@ const PATHS: Record<string, string> = {
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   reset: 'M4 4v6h6M20 12a8 8 0 1 1-2.3-5.7L4 10',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  sidebar: 'M4 5h16v14H4zM9 5v14',
   table: 'M3 4h4v4H3zM17 4h4v4h-4zM3 10h4v4H3zM8 10h4v4H8zM12 10h4v4h-4zM17 10h4v4h-4zM3 16h4v4H3zM8 16h13v4H8z',
 };
 

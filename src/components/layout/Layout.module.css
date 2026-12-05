@@ -2,7 +2,9 @@
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   min-height: 100%;
+  transition: grid-template-columns 0.2s ease;
 }
+.shell.collapsed { grid-template-columns: 68px minmax(0, 1fr); }
 
 .sidebar {
   position: sticky;
@@ -12,24 +14,28 @@
   flex-direction: column;
   border-right: 1px solid var(--border);
   background: var(--bg-elev);
-  padding: 18px 12px;
+  padding: 18px 12px 14px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 8px 20px;
+  padding: 4px 6px 18px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border);
   color: var(--ink);
 }
+.brand svg { flex: none; }
 .brand:hover { text-decoration: none; }
 .brandText { display: flex; flex-direction: column; line-height: 1.1; }
 .brandName { font-weight: 700; letter-spacing: 0.04em; font-size: 15px; }
 .brandSub { font-size: 11px; color: var(--purple); font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.06em; margin-top: 3px; }
 
 .nav { display: flex; flex-direction: column; gap: 2px; }
-.navGroup { font-size: 11px; color: var(--ink-3); padding: 14px 10px 6px; font-weight: 500; }
+.navGroup { font-size: 10.5px; color: var(--ink-3); padding: 16px 10px 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--font-mono); white-space: nowrap; }
 
 .link {
   display: flex;
@@ -42,7 +48,11 @@
   font-size: 14px;
   font-weight: 500;
   position: relative;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
 }
+.link svg { flex: none; }
+.linkLabel { overflow: hidden; text-overflow: ellipsis; }
 .link:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
 .link.active { background: var(--purple-soft); color: var(--ink); }
 .link.active::before {
@@ -60,11 +70,33 @@
 
 .sidebarFoot {
   margin-top: auto;
-  padding: 16px 10px 0;
+  padding: 12px 6px 0 10px;
   font-size: 12px;
   color: var(--ink-3);
   border-top: 1px solid var(--border);
 }
+.footText { margin: 0 0 8px; line-height: 1.45; }
+.footRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.version { font-size: 11px; color: var(--ink-3); }
+.collapseBtn {
+  display: grid; place-items: center;
+  width: 30px; height: 30px; flex: none;
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: none; color: var(--ink-3); cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.collapseBtn:hover { color: var(--ink); background: var(--surface-2); border-color: var(--border); }
+.collapseBtn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* Menu recolhido: só ícones, com o nome no title */
+.collapsed .sidebar { padding-left: 10px; padding-right: 10px; }
+.collapsed .brand { justify-content: center; padding-left: 0; padding-right: 0; }
+.collapsed .brandText, .collapsed .linkLabel, .collapsed .count, .collapsed .footText, .collapsed .version { display: none; }
+.collapsed .navGroup { font-size: 0; padding: 10px 0 0; margin: 6px 8px 6px; border-top: 1px solid var(--border); }
+.collapsed .link { justify-content: center; padding: 0; }
+.collapsed .link.active::before { left: -10px; }
+.collapsed .sidebarFoot { padding: 10px 0 0; }
+.collapsed .footRow { justify-content: center; }
 
 .main {
   padding: 28px clamp(16px, 3vw, 40px) 48px;
@@ -76,7 +108,12 @@
 .scrim { display: none; }
 
 @media (max-width: 960px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell, .shell.collapsed { grid-template-columns: minmax(0, 1fr); }
+  .collapseBtn { display: none; }
+  .collapsed .brandText, .collapsed .linkLabel, .collapsed .count, .collapsed .footText, .collapsed .version { display: revert; }
+  .collapsed .link { justify-content: flex-start; padding: 0 10px; }
+  .collapsed .navGroup { font-size: 10.5px; padding: 16px 10px 6px; margin: 0; border-top: 0; }
+  .collapsed .brand { justify-content: flex-start; }
   .topbar {
     display: flex;
     align-items: center;

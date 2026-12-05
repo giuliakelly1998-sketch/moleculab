@@ -41,7 +41,7 @@ export default function OverviewPage() {
       <section className={s.hero}>
         <div className={s.heroText}>
           <div className={s.brandLine}>
-            <Logo size={40} />
+            <Logo size={64} />
             <div>
               <h1>MOLECULAB</h1>
               <p className={s.byte}>THE BYTE LAB</p>
